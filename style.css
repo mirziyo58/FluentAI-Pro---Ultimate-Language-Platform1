@@ -1,0 +1,24 @@
+body {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.page-section {
+    animation: transitionEffect 0.3s ease-out;
+}
+
+@keyframes transitionEffect {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.ielts-btn.active-ielts {
+    border-color: #2563eb !important;
+    background-color: rgba(37, 99, 235, 0.08);
+}

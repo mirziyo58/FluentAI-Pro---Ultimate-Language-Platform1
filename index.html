@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="uz" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FluentAI Pro - Ultimate Language Platform</title>
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: { darkBg: '#0f172a', darkCard: '#1e293b' }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-darkBg dark:text-slate-100 transition-colors duration-300 pb-24 md:pb-6">
+
+    <!-- Header -->
+    <header class="sticky top-0 z-50 bg-white/80 dark:bg-darkBg/80 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 px-4 py-3 flex justify-between items-center">
+        <div class="flex items-center gap-2">
+            <span class="text-2xl text-blue-500"><i class="fas fa-brain"></i></span>
+            <span class="font-bold text-xl tracking-tight bg-gradient-to-r from-blue-600 to-indigo-500 bg-clip-text text-transparent">FluentAI Pro</span>
+        </div>
+        <div class="flex items-center gap-4">
+            <button id="theme-toggle" class="p-2 rounded-xl bg-slate-100 dark:bg-darkCard hover:scale-105 transition-transform">
+                <i id="theme-icon" class="fas fa-moon text-indigo-600 dark:text-yellow-400"></i>
+            </button>
+            <nav class="hidden md:flex gap-6 font-medium text-sm">
+                <a href="#" onclick="showPage('home')" class="hover:text-blue-600 transition">Asosiy</a>
+                <a href="#" onclick="showPage('cefr')" class="hover:text-blue-600 transition">CEFR & Grammar</a>
+                <a href="#" onclick="showPage('ielts')" class="hover:text-blue-600 transition">IELTS Hub</a>
+                <a href="#" onclick="showPage('speaking')" class="hover:text-blue-600 transition">Speaking AI</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ================= LIVE STATISTICS PANEL ================= -->
+    <div class="max-w-5xl mx-auto px-4 pt-6">
+        <div class="bg-white dark:bg-darkCard p-4 rounded-2xl border border-slate-200 dark:border-slate-800 grid grid-cols-2 md:grid-cols-4 gap-4 shadow-sm">
+            <div class="text-center md:border-r border-slate-100 dark:border-slate-800">
+                <span class="block text-xs font-semibold text-slate-400 uppercase">Foydalanuvchi</span>
+                <span class="text-sm font-bold text-blue-500">Talaba 👋</span>
+            </div>
+            <div class="text-center md:border-r border-slate-100 dark:border-slate-800">
+                <span class="block text-xs font-semibold text-slate-400 uppercase">To'plangan XP</span>
+                <span id="stat-xp" class="text-base font-extrabold text-amber-500">0 XP</span>
+            </div>
+            <div class="text-center md:border-r border-slate-100 dark:border-slate-800">
+                <span class="block text-xs font-semibold text-slate-400 uppercase">Yodlangan Lug'at</span>
+                <span id="stat-vocab" class="text-base font-extrabold text-emerald-500">0 / 5000+</span>
+            </div>
+            <div class="text-center">
+                <span class="block text-xs font-semibold text-slate-400 uppercase">Yechilgan Testlar</span>
+                <span id="stat-tests" class="text-base font-extrabold text-purple-500">0 ta</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= 1. ASOSIY SAHIFA ================= -->
+    <main id="page-home" class="page-section max-w-4xl mx-auto px-4 py-10 space-y-12">
+        <section class="text-center space-y-6">
+            <span class="px-4 py-1.5 text-xs font-semibold uppercase bg-blue-100 dark:bg-blue-900/40 text-blue-600 dark:text-blue-400 rounded-full">World-Class Language System</span>
+            <h1 class="text-4xl md:text-5xl font-extrabold tracking-tight">Kengaytirilgan Grammatika va Cheksiz Testlar</h1>
+            <p class="text-slate-500 dark:text-slate-400 max-w-xl mx-auto text-sm">Noldan boshlab to C1 gacha bo'lgan to'liq grammatika darsligi va har bir mavzu bo'yicha ko'p bosqichli testlar ombori.</p>
+            <div class="flex flex-wrap justify-center gap-4">
+                <button onclick="showPage('cefr')" class="px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-xl shadow-md transition">Grammatika & Lug'atlar</button>
+                <button onclick="showPage('ielts')" class="px-6 py-3 bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 font-semibold rounded-xl transition">IELTS Mock & Skills</button>
+            </div>
+        </section>
+    </main>
+
+    <!-- ================= 2. CEFR & 0 DAN GRAMMAR + VOCABULARY ================= -->
+    <main id="page-cefr" class="page-section hidden max-w-4xl mx-auto px-4 py-6 space-y-8">
+        
+        <!-- To'liq Kurs Mavzulari -->
+        <div class="space-y-4">
+            <h2 class="text-xl font-bold flex items-center gap-2"><i class="fas fa-book text-blue-500"></i> Bosqichma-bosqich Mukammal Grammatika</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+                <!-- A1-A2 -->
+                <div onclick="loadGrammarLesson('nouns')" class="p-4 bg-white dark:bg-darkCard rounded-xl border border-slate-200 dark:border-slate-800 cursor-pointer hover:border-blue-500 transition">
+                    <span class="text-[10px] font-bold text-blue-500 uppercase">A1 Level</span>
+                    <h3 class="font-bold text-sm mt-1">Nouns & Articles</h3>
+                    <p class="text-xs text-slate-400">Otlar va artikllarning ishlatilishi</p>
+                </div>
+                <div onclick="loadGrammarLesson('tenses')" class="p-4 bg-white dark:bg-darkCard rounded-xl border border-slate-200 dark:border-slate-800 cursor-pointer hover:border-blue-500 transition">
+                    <span class="text-[10px] font-bold text-blue-500 uppercase">A2 Level</span>
+                    <h3 class="font-bold text-sm mt-1">All Present & Past Tenses</h3>
+                    <p class="text-xs text-slate-400">Hozirgi va o'tgan zamonlar tizimi</p>
+                </div>
+                <!-- B1-B2 -->
+                <div onclick="loadGrammarLesson('conditionals')" class="p-4 bg-white dark:bg-darkCard rounded-xl border border-slate-200 dark:border-slate-800 cursor-pointer hover:border-blue-500 transition">
+                    <span class="text-[10px] font-bold text-purple-500 uppercase">B1 Level</span>
+                    <h3 class="font-bold text-sm mt-1">Conditionals (If Rules)</h3>
+                    <p class="text-xs text-slate-400">0, 1, 2 va 3-tur shart gaplari</p>
+                </div>
+                <div onclick="loadGrammarLesson('passive')" class="p-4 bg-white dark:bg-darkCard rounded-xl border border-slate-200 dark:border-slate-800 cursor-pointer hover:border-blue-500 transition">
+                    <span class="text-[10px] font-bold text-purple-500 uppercase">B2 Level</span>
+                    <h3 class="font-bold text-sm mt-1">Passive Voice</h3>
+                    <p class="text-xs text-slate-400">Majhul nisbatning murakkab shakllari</p>
+                </div>
+                <!-- C1 -->
+                <div onclick="loadGrammarLesson('inversion')" class="p-4 bg-white dark:bg-darkCard rounded-xl border border-slate-200 dark:border-slate-800 cursor-pointer hover:border-blue-500 transition">
+                    <span class="text-[10px] font-bold text-red-500 uppercase">C1 Advanced</span>
+                    <h3 class="font-bold text-sm mt-1">Inversion & Advanced Structures</h3>
+                    <p class="text-xs text-slate-400">Urg'u berish uchun gaplarni teskari tuzish</p>
+                </div>
+                <div onclick="loadGrammarLesson('gerund')" class="p-4 bg-white dark:bg-darkCard rounded-xl border border-slate-200 dark:border-slate-800 cursor-pointer hover:border-blue-500 transition">
+                    <span class="text-[10px] font-bold text-red-500 uppercase">C1 Advanced</span>
+                    <h3 class="font-bold text-sm mt-1">Gerund vs Infinitive</h3>
+                    <p class="text-xs text-slate-400">Fe'llardan keyin -ing yoki to qo'llanishi</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dinamik Gramatika Ishchi Maydoni -->
+        <div id="grammar-workspace" class="hidden bg-white dark:bg-darkCard p-5 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-4">
+            <div class="flex justify-between items-center">
+                <h3 id="grammar-title" class="font-bold text-lg text-blue-500">Mavzu qoidasi</h3>
+                <span id="grammar-test-index" class="text-xs font-bold text-slate-400 bg-slate-100 dark:bg-slate-800 px-2.5 py-1 rounded-lg">Test: 1/4</span>
+            </div>
+            <p id="grammar-rule-text" class="text-sm text-slate-600 dark:text-slate-300 bg-slate-50 dark:bg-slate-900 p-4 rounded-xl leading-relaxed"></p>
+            
+            <!-- Mavzuga doir test -->
+            <div class="p-4 bg-blue-50/50 dark:bg-blue-950/20 rounded-xl space-y-3 border border-blue-100/30">
+                <p id="grammar-question" class="font-semibold text-sm">Savol...</p>
+                <div id="grammar-options" class="grid grid-cols-1 gap-2 text-xs"></div>
+                <div class="flex gap-2">
+                    <button onclick="checkGrammarAnswer()" class="flex-1 py-2.5 bg-blue-600 text-white font-bold text-xs rounded-lg hover:bg-blue-700 transition">Javobni Tekshirish</button>
+                    <button id="next-grammar-btn" onclick="nextGrammarTest()" class="hidden px-4 py-2.5 bg-emerald-600 text-white font-bold text-xs rounded-lg hover:bg-emerald-700 transition">Keyingi Test <i class="fas fa-arrow-right"></i></button>
+                </div>
+                <p id="grammar-feedback" class="text-xs font-bold text-center hidden"></p>
+            </div>
+        </div>
+
+        <!-- Interaktiv Flashcard Lug'at Bo'limi -->
+        <div class="space-y-4">
+            <h2 class="text-xl font-bold flex items-center gap-2"><i class="fas fa-layer-group text-emerald-500"></i> Smart Lug'at Kompleksi</h2>
+            <div class="max-w-sm mx-auto bg-white dark:bg-darkCard p-6 rounded-2xl border border-slate-200 dark:border-slate-800 text-center space-y-4 shadow-sm">
+                <span id="vocab-level" class="text-[10px] bg-emerald-100 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 px-2.5 py-1 rounded-full font-bold uppercase">A1 Word</span>
+                <div class="py-6 border-y border-slate-100 dark:border-slate-800">
+                    <h3 id="vocab-word" class="text-2xl font-extrabold tracking-wide text-slate-800 dark:text-white">Incorporate</h3>
+                    <p id="vocab-translation" class="text-sm text-slate-400 mt-2 italic">Yashirin holat (Bosilsa ochiladi)</p>
+                </div>
+                <div class="flex gap-2 justify-center">
+                    <button onclick="flipVocabCard()" class="px-4 py-2 bg-slate-100 dark:bg-slate-800 text-xs font-bold rounded-lg hover:bg-slate-200 dark:hover:bg-slate-700">Tarjimani ko'rish</button>
+                    <button onclick="learnNextWord()" class="px-4 py-2 bg-emerald-600 text-white text-xs font-bold rounded-lg hover:bg-emerald-700">Keyingisi (+5 XP)</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ================= 3. IELTS HUB (4 SKILLS & MOCK SIMULATOR) ================= -->
+    <main id="page-ielts" class="page-section hidden max-w-4xl mx-auto px-4 py-6 space-y-6">
+        <div>
+            <h2 class="text-xl font-bold md:text-2xl">IELTS Exam Center (Ko'p Bosqichli Testlar)</h2>
+            <p class="text-xs text-slate-400">Har bir modul ichida ketma-ketlikda keladigan ko'plab test variantlari jamlangan.</p>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+            <button onclick="loadIeltsModule('reading')" class="ielts-btn p-3 bg-white dark:bg-darkCard border border-slate-200 dark:border-slate-800 rounded-xl font-semibold text-xs md:text-sm flex items-center justify-center gap-2 hover:border-blue-500"><i class="fas fa-file-alt text-amber-500"></i> Reading</button>
+            <button onclick="loadIeltsModule('listening')" class="ielts-btn p-3 bg-white dark:bg-darkCard border border-slate-200 dark:border-slate-800 rounded-xl font-semibold text-xs md:text-sm flex items-center justify-center gap-2 hover:border-blue-500"><i class="fas fa-headphones text-purple-500"></i> Listening</button>
+            <button onclick="alert('Writing AI moduli tez orada ishga tushadi!')" class="p-3 bg-white dark:bg-darkCard border border-slate-200 dark:border-slate-800 rounded-xl font-semibold text-xs md:text-sm flex items-center justify-center gap-2 opacity-50 cursor-not-allowed"><i class="fas fa-pen text-blue-500"></i> Writing AI</button>
+            <button onclick="showPage('speaking')" class="p-3 bg-white dark:bg-darkCard border border-slate-200 dark:border-slate-800 rounded-xl font-semibold text-xs md:text-sm flex items-center justify-center gap-2 hover:border-blue-500"><i class="fas fa-microphone text-red-500"></i> Speaking AI</button>
+        </div>
+
+        <!-- IELTS Ishchi Maydoni -->
+        <div id="ielts-workspace" class="hidden bg-white dark:bg-darkCard p-5 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-4 shadow-sm">
+            <div class="flex justify-between items-center border-b border-slate-100 dark:border-slate-800 pb-2">
+                <h3 id="ielts-title" class="font-bold text-blue-500">IELTS Bo'limi</h3>
+                <span id="ielts-test-index" class="text-xs font-bold text-red-500 bg-red-100 dark:bg-red-950/40 px-2 py-0.5 rounded">Mavzu: 1/3</span>
+            </div>
+            <p id="ielts-material-text" class="text-sm text-slate-600 dark:text-slate-300 bg-slate-50 dark:bg-slate-900 p-4 rounded-xl leading-relaxed font-serif"></p>
+            
+            <!-- IELTS Savoli -->
+            <div class="p-4 bg-slate-50 dark:bg-slate-900/40 border border-slate-100 dark:border-slate-800 rounded-xl space-y-3">
+                <p id="ielts-question" class="font-bold text-sm">Savol...</p>
+                <div id="ielts-options" class="grid grid-cols-1 gap-2 text-xs"></div>
+            </div>
+            <div class="flex gap-2">
+                <button onclick="checkIeltsAnswer()" class="flex-1 py-3 bg-blue-600 text-white font-bold text-sm rounded-xl hover:bg-blue-700 transition">Javobni Tekshirish</button>
+                <button id="next-ielts-btn" onclick="nextIeltsTest()" class="hidden px-5 py-3 bg-emerald-600 text-white font-bold text-sm rounded-xl hover:bg-emerald-700 transition">Keyingisi <i class="fas fa-chevron-right"></i></button>
+            </div>
+            <p id="ielts-feedback" class="text-xs font-bold text-center hidden"></p>
+        </div>
+    </main>
+
+    <!-- ================= 4. SPEAKING AI REAL-TIME VOICE PRACTICE ================= -->
+    <main id="page-speaking" class="page-section hidden max-w-xl mx-auto px-4 py-6 space-y-6">
+        <div class="text-center space-y-2">
+            <h2 class="text-2xl font-bold">Speaking AI Assistant</h2>
+            <p class="text-xs text-slate-400">Ovozli sun'iy intellekt bilan real vaqt rejimida IELTS Speaking simulyatsiyasi.</p>
+        </div>
+        <div class="bg-white dark:bg-darkCard rounded-2xl p-5 border border-slate-200 dark:border-slate-800 min-h-[220px] flex flex-col justify-between space-y-4 shadow-sm">
+            <div class="flex items-start gap-3">
+                <div class="w-8 h-8 rounded-full bg-blue-600 text-white flex items-center justify-center text-xs font-bold">AI</div>
+                <div class="bg-slate-100 dark:bg-slate-800 p-3 rounded-2xl rounded-tl-none max-w-[85%] text-sm">
+                    <p id="speaking-question">Describe an international festival you would like to attend in the future. Why do you choose it?</p>
+                </div>
+            </div>
+            <div id="speaking-user-box" class="flex items-start gap-3 justify-end hidden">
+                <div class="bg-blue-600 text-white p-3 rounded-2xl rounded-tr-none max-w-[85%] text-sm">
+                    <p id="user-speech-text">I want to going to Rio Carnival because it is very big and exciting dancing.</p>
+                </div>
+            </div>
+            <div id="speaking-ai-analysis" class="bg-slate-50 dark:bg-slate-900 border border-slate-100 dark:border-slate-800 p-3 rounded-xl text-xs space-y-1 hidden">
+                <p id="ai-band" class="text-emerald-500 font-bold"><i class="fas fa-chart-bar"></i> Estimated Band: 6.5</p>
+                <p id="ai-grammar-fix" class="text-slate-400"><b class="text-red-400">Grammar correction:</b> Change "I want to going" to "I want to go".</p>
+            </div>
+        </div>
+        <div class="text-center space-y-2">
+            <button id="speak-mic-btn" class="w-14 h-14 bg-blue-600 text-white rounded-full flex items-center justify-center text-xl hover:scale-105 transition shadow-lg mx-auto"><i class="fas fa-microphone"></i></button>
+            <p id="speak-mic-status" class="text-xs text-slate-400">Mikrofonni yoqish uchun tugmani bosing</p>
+        </div>
+    </main>
+
+    <!-- Bottom Mobile Menu -->
+    <div class="fixed bottom-0 left-0 right-0 md:hidden bg-white dark:bg-darkCard border-t border-slate-200 dark:border-slate-800 py-2 px-4 flex justify-between items-center z-50 shadow-md">
+        <button onclick="showPage('home')" class="flex flex-col items-center text-slate-400 text-[10px] font-medium"><i class="fas fa-home text-base mb-0.5"></i>Asosiy</button>
+        <button onclick="showPage('cefr')" class="flex flex-col items-center text-slate-400 text-[10px] font-medium"><i class="fas fa-book text-base mb-0.5"></i>Grammar</button>
+        <button onclick="showPage('ielts')" class="flex flex-col items-center text-slate-400 text-[10px] font-medium"><i class="fas fa-graduation-cap text-base mb-0.5"></i>IELTS</button>
+        <button onclick="showPage('speaking')" class="flex flex-col items-center text-slate-400 text-[10px] font-medium"><i class="fas fa-microphone text-base mb-0.5"></i>Speaking</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
